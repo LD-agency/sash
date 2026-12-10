@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SASH. coffee&amp;more — SMM-стратегия и предложение</title>
+<meta name="description" content="SMM-стратегия и коммерческое предложение для сети кофеен SASH. coffee&amp;more в Тбилиси. Подготовлено Limerence Digital.">
+<meta property="og:title" content="SASH. coffee&amp;more — SMM-стратегия и предложение">
+<meta property="og:description" content="Концепция coffee&amp;food&amp;people, рубрики, визуал, коллаборации, UGC и стоимость услуг. Limerence Digital.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/logo.webp">
+<style>
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/Unbounded-400.ttf) format('truetype'); }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/Unbounded-500.ttf) format('truetype'); }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/Unbounded-600.ttf) format('truetype'); }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/Unbounded-700.ttf) format('truetype'); }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 800; font-display: swap; src: url(assets/fonts/Unbounded-800.ttf) format('truetype'); }
+
+  :root {
+    /* SASH palette — снята с логотипа */
+    --sash-red: #ED633F;
+    --sash-blue: #BBD2FE;
+    --sash-peach: #FFBCAB;
+    --sash-orange: #FBB675;
+    --sash-ink: #2B2726;
+
+    /* UI palette — как в примере Meine Liebe */
+    --accent: #6D54B8;
+    --accent-ink: #5B44A6;
+    --accent-dark: #241C3A;
+    --accent-dark-2: #3B2E5C;
+    --on-dark: #EFEBF9;
+    --on-dark-soft: #C9BEE8;
+    --bg: #F1EEF9;
+    --card: #FFFFFF;
+    --border: #E1D9F2;
+    --text: #241C3A;
+    --muted: #6B5F8C;
+    --light-muted: #9C93B8;
+    --accent-bg: rgba(109,84,184,0.06);
+    --accent-bg2: rgba(109,84,184,0.09);
+    --ml-purple: #9D5DFF;
+    --display: 'Unbounded', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+  body {
+    font-family: var(--display);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(241,238,249,0.92);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px; gap: 1rem;
+  }
+  .nav-label {
+    font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600; white-space: nowrap;
+  }
+  .nav-label b { color: var(--accent-dark); font-weight: 800; }
+  .nav-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border); display: block; transition: background .2s, transform .2s;
+  }
+  .nav-dot:hover { background: var(--on-dark-soft); }
+  .nav-dot.active { background: var(--accent); transform: scale(1.25); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    max-width: 1100px; margin: 0 auto; padding: 3.5rem 2rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  }
+  .hero-text { flex: 1 1 460px; }
+  .hero-kicker {
+    display: inline-block; background: var(--accent-dark); color: var(--on-dark);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 7px 16px; border-radius: 999px; margin-bottom: 1.3rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.28;
+    letter-spacing: -0.01em; margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p { font-size: 0.95rem; color: var(--muted); max-width: 540px; line-height: 1.8; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
+  .chip {
+    font-size: .74rem; font-weight: 600; color: var(--accent-dark);
+    background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px;
+  }
+  .chip i { font-style: normal; color: var(--accent); margin-right: .35rem; }
+  .hero-logo { flex: 0 0 auto; width: 280px; }
+  .hero-logo img { width: 100%; height: auto; display: block; border-radius: 28px; box-shadow: 0 18px 40px -18px rgba(36,28,58,.30); }
+
+  /* ---------- sections ---------- */
+  .section { max-width: 1100px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .section-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.8rem; }
+  .section-num { font-weight: 800; font-size: 1.6rem; color: var(--accent); opacity: 0.35; }
+  .section-title { font-weight: 700; font-size: 1.5rem; color: var(--accent-dark); line-height: 1.3; }
+  .section-sub { font-size: 0.9rem; color: var(--muted); margin: -1rem 0 1.8rem; max-width: 900px; line-height: 1.7; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 1.6rem 1.8rem; }
+  .card + .card { margin-top: 1rem; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .grid-2 > .card, .grid-3 > .card { margin-top: 0; height: 100%; }
+
+  .label-sm {
+    font-size: 0.65rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; margin-bottom: 0.6rem;
+  }
+  .body-sm { font-size: 0.88rem; line-height: 1.75; color: var(--muted); }
+  .body-sm strong { color: var(--accent-dark); font-weight: 600; }
+  .body-sm + .body-sm { margin-top: .9rem; }
+
+  .card ul, .cluster-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.6rem; }
+  .card ul li, .cluster-card li { font-size: 0.86rem; line-height: 1.7; color: var(--muted); padding-left: 1rem; position: relative; }
+  .card ul li::before, .cluster-card li::before {
+    content: ""; position: absolute; left: 0; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--ml-purple);
+  }
+  .cluster-card { background: var(--accent-bg); border-radius: 14px; padding: 1.1rem 1.3rem; margin-top: 0.7rem; }
+  .cluster-card b { display: block; font-size: 0.85rem; color: var(--accent-dark); margin-bottom: 0.4rem; }
+
+  /* ---------- quote block with hearts ---------- */
+  .quote-block {
+    background: linear-gradient(135deg, var(--accent-dark), var(--accent-dark-2));
+    border-radius: 20px; padding: 2rem 2.2rem; color: var(--on-dark);
+    margin-bottom: 1.8rem; position: relative; overflow: hidden;
+  }
+  .quote-block.qh { min-height: 150px; display: flex; flex-direction: column; justify-content: center; padding-right: 13rem; }
+  .quote-block p { font-size: 0.95rem; line-height: 1.9; max-width: 640px; position: relative; z-index: 2; }
+  .quote-block .flow { color: var(--on-dark-soft); font-weight: 600; }
+  .quote-block .big { font-size: 1.25rem; line-height: 1.55; font-weight: 700; }
+  .hearts { position: absolute; right: 0; top: 0; bottom: 0; width: 260px; pointer-events: none; z-index: 1; }
+  .hearts svg { position: absolute; }
+  .hearts .h1 { width: 120px; right: 90px; top: -26px; transform: rotate(-14deg); }
+  .hearts .h2 { width: 96px; right: -14px; top: 38%; transform: rotate(12deg); }
+  .hearts .h3 { width: 78px; right: 120px; bottom: -22px; transform: rotate(8deg); }
+
+  .heart-ico { width: 1.05em; height: 1.05em; display: inline-block; vertical-align: -0.12em; }
+
+  /* ---------- funnel ---------- */
+  .funnel { display: flex; align-items: stretch; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  .funnel .step {
+    flex: 1; min-width: 220px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: .9rem 1.1rem; font-size: .85rem; color: var(--accent-dark);
+  }
+  .funnel .step b { display: block; font-size: .66rem; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); margin-bottom: .25rem; }
+  .funnel .arr { align-self: center; color: var(--accent); font-weight: 700; }
+
+  /* ---------- rubrics ---------- */
+  .chain-title {
+    display: flex; align-items: center; gap: .6rem;
+    font-weight: 800; font-size: 1.2rem; color: var(--accent-dark);
+    letter-spacing: .08em; text-transform: uppercase; margin: 2.2rem 0 1rem;
+  }
+  .chain-title:first-of-type { margin-top: .4rem; }
+  .chain-title .heart-ico { width: 1.3em; height: 1.3em; }
+  .chain-title small { font-size: .7rem; font-weight: 600; letter-spacing: .04em; text-transform: none; color: var(--muted); }
+
+  .terr-card h4 { font-size: 1.08rem; color: var(--accent-dark); margin-bottom: .55rem; line-height: 1.4; }
+  .terr-card .ex {
+    display: inline-block; margin-top: .7rem; background: var(--accent-bg2); color: var(--accent-dark);
+    font-size: .84rem; font-weight: 600; padding: .45rem .9rem; border-radius: 12px; line-height: 1.5;
+  }
+  .terr-card .label-sm { margin-top: 1.1rem; }
+  .terr-card .who { margin-top: .5rem; }
+
+  .img-row { display: flex; gap: .8rem; margin-top: .2rem; }
+  .img-row img {
+    height: 250px; width: auto; min-width: 0; flex: 0 1 auto; object-fit: cover;
+    border-radius: 14px; border: 1px solid var(--border);
+    display: block; cursor: zoom-in; background: var(--bg);
+  }
+  .img-row.paper img { background: #FFFFFF; }
+
+  .note-block { background: var(--accent-bg2); border-left: 4px solid var(--accent); border-radius: 0 14px 14px 0; padding: 1rem 1.3rem; margin: 1.5rem 0 0; }
+  .note-block p { font-size: .88rem; color: var(--accent-dark); line-height: 1.7; }
+  .note-block ul { list-style: none; margin-top: .4rem; }
+  .note-block li { font-size: .88rem; color: var(--accent-dark); padding-left: 1.1rem; position: relative; }
+  .note-block li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+
+  .hl { background: var(--accent-bg2); color: var(--accent-dark); font-weight: 600; padding: .05em .3em; border-radius: 4px; }
+
+  /* ---------- visual grid ---------- */
+  .vis-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; }
+  .vis-grid img {
+    width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
+    border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in; min-width: 0;
+  }
+  .vis-grid img:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+
+  /* ---------- collab cards ---------- */
+  .collab-card { display: grid; grid-template-columns: 300px 1fr; gap: 1.5rem; align-items: start; }
+  .collab-card > img { width: 100%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in; }
+  .collab-card h4 { font-size: 1.1rem; color: var(--accent-dark); margin-bottom: .5rem; letter-spacing: .04em; line-height: 1.4; }
+  .collab-card > div { min-width: 0; }
+  .collab-tile {
+    border-radius: 14px; aspect-ratio: 4 / 3; position: relative; overflow: hidden;
+    display: flex; align-items: flex-end; padding: 1.1rem 1.2rem;
+  }
+  .collab-tile .n { font-weight: 800; font-size: 3.2rem; line-height: 1; color: var(--accent-dark); position: relative; z-index: 2; }
+  .collab-tile svg { position: absolute; width: 62%; right: -6%; top: -8%; transform: rotate(10deg); z-index: 1; }
+  .collab-tile .tag {
+    position: absolute; left: 1.2rem; top: 1rem; z-index: 2; font-size: .64rem; font-weight: 700;
+    letter-spacing: .07em; text-transform: uppercase; color: var(--accent-dark);
+    background: rgba(255,255,255,.7); padding: 4px 10px; border-radius: 999px;
+  }
+  .t-blue { background: #E2DAF6; }
+  .t-peach { background: #D6C8F3; }
+  .t-orange { background: #ECE6FA; }
+
+  /* ---------- UGC creators ---------- */
+  .creator-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+  .creator-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: .9rem; display: flex; flex-direction: column; }
+  .creator-card .shot { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 3 / 4; cursor: zoom-in; }
+  .creator-card .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .creator-card .cc-name { font-weight: 700; font-size: .92rem; color: var(--accent-dark); margin-top: .8rem; line-height: 1.35; }
+  .creator-card .cc-handle { font-size: .74rem; color: var(--accent-ink); font-weight: 600; }
+  .creator-card .cc-desc { font-size: .78rem; color: var(--muted); line-height: 1.6; margin-top: .35rem; flex: 1; }
+  .cc-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+  .cc-btn {
+    display: inline-block; background: var(--accent); color: #fff !important; font-weight: 700; font-size: .7rem;
+    letter-spacing: .04em; padding: .5rem .95rem; border-radius: 999px; text-decoration: none;
+  }
+  .cc-btn:hover { background: var(--accent-dark); }
+  .cc-btn.secondary { background: var(--accent-bg2); color: var(--accent-dark) !important; }
+  .cc-btn.secondary:hover { background: var(--border); }
+
+  /* ---------- steps ---------- */
+  .goal-mini { display: flex; flex-direction: column; gap: 0.8rem; }
+  .goal-mini-item {
+    display: flex; gap: 1rem; align-items: flex-start; background: var(--card);
+    border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.3rem;
+  }
+  .goal-mini-num { font-weight: 800; font-size: 1.3rem; color: var(--accent); opacity: 0.45; flex-shrink: 0; min-width: 2.2rem; }
+  .goal-mini-body b { display: block; font-size: 0.92rem; color: var(--accent-dark); margin-bottom: 0.15rem; }
+  .goal-mini-body span { font-size: 0.84rem; color: var(--muted); }
+
+  .mat-card { display: flex; flex-direction: column; }
+  .mat-card .body-sm { flex: 1; }
+  .mat-card .cc-actions { margin-top: 1rem; }
+
+  /* ---------- pricing ---------- */
+  .pack { padding: 0; overflow: hidden; }
+  .pack + .pack { margin-top: 1rem; }
+  .pack-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;
+    padding: 1.4rem 1.8rem; border-bottom: 1px solid var(--border); background: var(--accent-bg);
+  }
+  .pack-head .label-sm { margin-bottom: .3rem; color: var(--accent-ink); }
+  .pack-name { font-weight: 700; font-size: 1.08rem; color: var(--accent-dark); line-height: 1.4; max-width: 560px; }
+  .pack-price { text-align: right; flex-shrink: 0; }
+  .pack-price b { display: block; font-weight: 800; font-size: 1.7rem; line-height: 1.1; color: var(--accent-dark); white-space: nowrap; }
+  .pack-price span { font-size: .72rem; color: var(--muted); }
+  .pack-body { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.6rem; padding: 1.4rem 1.8rem 1.6rem; }
+  .pack-body ul { margin-top: 0; }
+  .pack-side .cluster-card { margin-top: 0; }
+  .pack-side .cluster-card + .cluster-card { margin-top: .7rem; }
+  .pack-side p { font-size: .82rem; color: var(--muted); line-height: 1.65; }
+  .pack-note { font-size: .78rem; color: var(--muted); padding: 0 1.8rem 1.4rem; margin-top: -.4rem; }
+  .pack-note b { color: var(--accent-dark); }
+
+  .price-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; position: relative; z-index: 2; margin-top: .4rem; }
+  .price-sum div { border-top: 1px solid rgba(239,235,249,.2); padding-top: .8rem; }
+  .price-sum b { display: block; font-size: 1.55rem; font-weight: 800; color: #fff; line-height: 1.2; }
+  .price-sum span { font-size: .76rem; color: rgba(239,235,249,.75); line-height: 1.5; display: block; margin-top: .2rem; }
+  .cta { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.4rem; position: relative; z-index: 2;
+    background: var(--ml-purple); color: #fff !important; text-decoration: none; font-weight: 700; font-size: .8rem;
+    letter-spacing: .03em; padding: .8rem 1.3rem; border-radius: 999px; }
+  .cta:hover { background: #fff; color: var(--accent-dark) !important; }
+
+  .price-block { margin-top: 2.2rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+
+  /* ---------- footer ---------- */
+  footer.footer { max-width: 1100px; margin: 0 auto; padding: 1rem 2rem 4rem; display: flex; align-items: center; gap: 0.9rem; }
+  footer.footer img { width: 56px; border-radius: 12px; }
+  footer.footer p { font-size: 0.72rem; color: var(--light-muted); }
+
+  a { color: var(--accent-ink); font-weight: 600; text-decoration-color: rgba(109,84,184,0.35); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  a:hover { text-decoration-color: var(--accent); }
+
+  /* ---------- lightbox ---------- */
+  .lb { position: fixed; inset: 0; z-index: 500; background: rgba(36,28,58,.88); display: none; align-items: center; justify-content: center; padding: 3vh 3vw; cursor: zoom-out; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: 94vh; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 780px) {
+    .grid-2, .grid-3, .price-sum { grid-template-columns: 1fr; }
+    .hero { flex-direction: column; align-items: flex-start; padding: 2.2rem 1rem 1.6rem; }
+    .hero-logo { width: 200px; }
+    .section { padding: 2rem 1rem; }
+    .nav-inner { padding: 0 1rem; height: auto; min-height: 56px; }
+    .nav-label { white-space: normal; line-height: 1.35; padding: 8px 0; }
+    .nav-dots { display: none; }
+    .card { padding: 1.3rem 1.2rem; }
+    .quote-block { padding: 1.6rem 1.3rem; }
+    .quote-block.qh { padding-right: 5.5rem; min-height: 0; }
+    .hearts { width: 150px; opacity: .7; }
+    .hearts .h1 { width: 80px; right: 40px; }
+    .hearts .h2 { width: 64px; }
+    .hearts .h3 { width: 54px; right: 70px; }
+    .collab-card { grid-template-columns: 1fr; gap: 1.1rem; }
+    .collab-tile { aspect-ratio: 16 / 7; }
+    .collab-tile .n { font-size: 2.4rem; }
+    .collab-tile svg { width: 34%; right: 4%; top: -12%; }
+    .img-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; }
+    .img-row img { height: auto; width: 100%; aspect-ratio: 3 / 4; grid-column: span 3; }
+    .img-row:has(> img:nth-child(3):last-child) img,
+    .img-row:has(> img:nth-child(5):last-child) img:nth-child(-n+3) { grid-column: span 2; }
+    .hero-kicker { font-size: .64rem; }
+    .vis-grid { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+    .funnel { flex-direction: column; }
+    .funnel .arr { transform: rotate(90deg); }
+    .funnel .step { min-width: 0; }
+    .pack-head, .pack-body { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .pack-note { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .pack-body { grid-template-columns: 1fr; }
+    .pack-price { text-align: left; }
+    .creator-grid { grid-template-columns: 1fr 1fr; gap: .7rem; }
+    .creator-card { padding: .7rem; }
+    footer.footer { padding: 1rem 1rem 3rem; }
+    html, body { overflow-x: hidden; }
+  }
+  @media (max-width: 420px) {
+    .creator-grid { grid-template-columns: 1fr; }
+    .creator-card .shot { aspect-ratio: 4 / 3; }
+  }
+
+  /* ---------- PDF (печать через Chrome, A4) ---------- */
+  @page { size: A4; margin: 12mm 0 11mm; }
+  @media print {
+    html, body { background: var(--bg) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .nav, .lb { display: none !important; }
+    .hero { padding: .6rem 3rem 1.6rem; }
+    .section { padding: .4rem 3rem 1.2rem; }
+    footer.footer { padding: 1.4rem 3rem 0; }
+    #s2, #s3, #s4, #s5, #s6, #s7 { break-before: page; }
+    .section-head, .chain-title, .label-sm, .section-sub, .pack-head { break-after: avoid; }
+    .card, .quote-block, .goal-mini-item, .creator-card, .note-block, .funnel,
+    .img-row, .vis-grid img, .collab-card, .mat-card, .pack, .price-sum, footer.footer { break-inside: avoid; }
+    .hero-logo img { box-shadow: 0 10px 26px -14px rgba(36,28,58,.35); }
+    .cc-btn, .cta { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="heart" viewBox="0 0 100 92">
+      <path d="M50.5 88.5C37 78.5 19.5 64.6 10.3 50.9 3.4 40.6 1.6 30.9 4.6 21.3 8.3 9.6 18.8 3.1 30.4 4.2c9 .8 15.8 6.4 19.8 15.3C54.6 9.9 62.4 3.6 72.6 3.1c13.2-.6 23.4 9 23.9 22.8.4 11.3-5.3 22.4-15.4 33.6-8.6 9.6-19 18.6-30.6 29Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-label"><b>SASH.</b> coffee&amp;more — SMM-стратегия и коммерческое предложение · декабрь 2026</span>
+    <div class="nav-dots">
+      <a class="nav-dot" href="#s1" title="О бренде"></a>
+      <a class="nav-dot" href="#s2" title="SMM: рубрики"></a>
+      <a class="nav-dot" href="#s3" title="Визуальная коммуникация"></a>
+      <a class="nav-dot" href="#s4" title="Коллаборации и партнёрства"></a>
+      <a class="nav-dot" href="#s5" title="UGC"></a>
+      <a class="nav-dot" href="#s6" title="Этапы работы"></a>
+      <a class="nav-dot" href="#s7" title="Стоимость услуг"></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <div class="hero-kicker">SMM-стратегия и коммерческое предложение</div>
+    <h1>SASH. coffee&amp;more</h1>
+    <p>Сеть кофеен в Тбилиси, объединяющая культуру specialty coffee, еду и комфортное пространство для встреч, работы и отдыха.</p>
+    <div class="hero-chips">
+      <span class="chip"><i>●</i>Базалети, 8 · Bazaleti St, 8</span>
+      <span class="chip"><i>●</i>Ило Мосашвили, 5 · Ilo Mosashvili St, 5</span>
+      <span class="chip"><i>●</i>Скоро открытие</span>
+    </div>
+  </div>
+  <div class="hero-logo">
+    <img src="assets/img/logo.webp" alt="SASH. coffee &amp; more">
+  </div>
+</header>
+
+<!-- 01 ============================================================ -->
+<section class="section" id="s1">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <span class="section-title">О бренде и стратегии</span>
+  </div>
+
+  <div class="quote-block qh">
+    <p><span class="flow">Концепция бренда:</span><br><span class="big">coffee &amp; food &amp; people</span></p>
+    <p style="margin-top:.6rem; opacity:.85;">Кофе, еда и люди — три опоры, вокруг которых мы выстраиваем коммуникационную стратегию SASH.</p>
+    <div class="hearts" aria-hidden="true">
+      <svg class="h1" fill="var(--sash-blue)"><use href="#heart"/></svg>
+      <svg class="h2" fill="var(--sash-orange)"><use href="#heart"/></svg>
+      <svg class="h3" fill="var(--sash-peach)"><use href="#heart"/></svg>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="label-sm">Что предлагаем</div>
+      <p class="body-sm">Взять за основу концепцию бренда — <strong>coffee&amp;food&amp;people</strong> — и выстроить вокруг неё коммуникационную стратегию.</p>
+    </div>
+    <div class="card">
+      <div class="label-sm">Как достигаем бизнес-задач</div>
+      <p class="body-sm">Используем площадки с <strong>органическим продвижением</strong>. Первым этапом концентрируемся на повышении узнаваемости и росте подписчиков, а впоследствии переходим к этапу лидогенерации и фокусируемся на нём.</p>
+    </div>
+  </div>
+
+  <div class="funnel">
+    <div class="step"><b>Этап 1</b>Узнаваемость SASH и рост подписчиков</div>
+    <span class="arr">→</span>
+    <div class="step"><b>Этап 2</b>Лидогенерация и фокус на ней</div>
+  </div>
+</section>
+
+<!-- 02 ============================================================ -->
+<section class="section" id="s2">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <span class="section-title">SMM: примеры рубрик</span>
+  </div>
+  <p class="section-sub">Рубрики распределяем по трём опорам концепции — coffee, food и people. Ниже — примеры форматов и визуальные референсы к ним.</p>
+
+  <!-- COFFEE -->
+  <div class="chain-title"><svg class="heart-ico" fill="var(--sash-blue)"><use href="#heart"/></svg>coffee</div>
+
+  <div class="card terr-card">
+    <h4>Креативные кадры, собирающие большие охваты</h4>
+    <p class="body-sm">Неожиданные, «залипательные» кадры вокруг кофе, которыми хочется поделиться и которые разлетаются за пределы аудитории аккаунта.</p>
+    <div class="label-sm">референсы</div>
+    <div class="img-row">
+      <img loading="lazy" decoding="async" src="assets/img/coffee-sink.webp" alt="Чашки из-под кофе в раковине">
+      <img loading="lazy" decoding="async" src="assets/img/coffee-cups-coat.webp" alt="Девушка в пальто, увешанном стаканчиками кофе">
+    </div>
+  </div>
+
+  <div class="card terr-card">
+    <h4>Иллюстрации в айдентике SASH, отражающие жизненные ситуации с кофе</h4>
+    <p class="body-sm">Серия иллюстраций в фирменном стиле SASH: каждый напиток — про узнаваемое состояние или ситуацию из жизни гостя.</p>
+    <div class="label-sm">референсы формата</div>
+    <div class="img-row">
+      <img loading="lazy" decoding="async" src="assets/img/illu-icelatte.webp" alt="Иллюстрация «Айс латте»">
+      <img loading="lazy" decoding="async" src="assets/img/illu-cappuccino.webp" alt="Иллюстрация «Капучино»">
+    </div>
+  </div>
+
+  <div class="card terr-card">
+    <h4>Кадры, отражающие масштаб и процессы вокруг кофе</h4>
+    <p class="body-sm">Показываем, сколько всего происходит за стойкой за один день, — цифрами и живыми кадрами.</p>
+    <span class="ex">Например: «Сегодня мы приготовили 150 кружек кофе»</span>
+    <div class="label-sm">референсы</div>
+    <div class="img-row">
+      <img loading="lazy" decoding="async" src="assets/img/coffee-scale-1.webp" alt="Гора чашек из-под эспрессо">
+      <img loading="lazy" decoding="async" src="assets/img/coffee-scale-2.webp" alt="Много кружек кофе на подносе">
+    </div>
+  </div>
+
+  <div class="card terr-card">
+    <h4>Юмор: кофе + команда</h4>
+    <p class="body-sm">Смешные и честные моменты из жизни бариста — команда SASH в кадре, без глянца.</p>
+    <span class="ex">Например: «Когда за 15 минут заказали 8 фильтров»</span>
+    <div class="label-sm">референсы</div>
+    <div class="img-row">
+      <img loading="lazy" decoding="async" src="assets/img/team-1.webp" alt="Бариста позируют за стойкой">
+      <img loading="lazy" decoding="async" src="assets/img/team-2.webp" alt="Бариста на полу рядом с чашками латте-арта">
+      <img loading="lazy" decoding="async" src="assets/img/team-3.webp" alt="Разлитый на полу напиток">
+      <img loading="lazy" decoding="async" src="assets/img/team-4.webp" alt="Бариста в коробке за стойкой">
+      <img loading="lazy" decoding="async" src="assets/img/team-5.webp" alt="Бариста с бутылками молока посреди разлитого молока">
+    </div>
+  </div>
+
+  <div class="card terr-card">
+    <h4>Для ценителей</h4>
+    <p class="body-sm">Посты-истории о том, какой бывает кофе: напитки, зёрна, способы заваривания и их отличия. Рубрика для тех, кто приходит в SASH за specialty-культурой.</p>
+  </div>
+
+  <!-- FOOD -->
+  <div class="chain-title"><svg class="heart-ico" fill="var(--sash-orange)"><use href="#heart"/></svg>food</div>
+
+  <div class="card terr-card">
+    <h4>Креативные кадры, собирающие большие охваты</h4>
+    <p class="body-sm">Еда в необычном, тёплом и «домашнем» контексте — кадры, которые сохраняют и пересылают.</p>
+    <div class="label-sm">референсы</div>
+    <div class="img-row">
+      <img loading="lazy" decoding="async" src="assets/img/food-1.webp" alt="Противни с булочками у печи">
+      <img loading="lazy" decoding="async" src="assets/img/food-2.webp" alt="Собака за столом рядом с тортом">
+      <img loading="lazy" decoding="async" src="assets/img/food-3.webp" alt="Противень с печеньем">
+    </div>
+  </div>
+
+  <div class="card terr-card">
+    <h4>Посты-истории о создании блюд</h4>
+    <p class="body-sm">Рассказываем, как рождается блюдо: идея, пробы, что не получилось и почему в итоге в меню попало именно так.</p>
+    <div class="label-sm">референсы</div>
+    <div class="img-row">
+      <img loading="lazy" decoding="async" src="assets/img/dish-1.webp" alt="Пост-история о создании слойки">
+      <img loading="lazy" decoding="async" src="assets/img/dish-2.webp" alt="Пост-история о проработке блюда">
+      <img loading="lazy" decoding="async" src="assets/img/dish-3.webp" alt="Пост-история о шакшуке в булочке">
+    </div>
+  </div>
+
+  <!-- PEOPLE -->
+  <div class="chain-title"><svg class="heart-ico" fill="var(--sash-peach)"><use href="#heart"/></svg>people</div>
+
+  <div class="card terr-card">
+    <h4>Книга отзывов</h4>
+    <p class="body-sm">Тёплые записи и рисунки гостей — живое доказательство любви к месту, которое можно показывать в ленте и сторис.</p>
+    <div class="label-sm">референсы</div>
+    <div class="img-row paper">
+      <img loading="lazy" decoding="async" src="assets/img/review-1.webp" alt="Рисунок гостя в книге отзывов">
+      <img loading="lazy" decoding="async" src="assets/img/review-2.webp" alt="Запись гостя в книге отзывов">
+      <img loading="lazy" decoding="async" src="assets/img/review-3.webp" alt="Короткая запись благодарности в книге отзывов">
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:1rem;">
+    <div class="card terr-card">
+      <h4>Истории клиентов</h4>
+      <p class="body-sm">Чем занимаются гости SASH, интересные факты о них и что они ценят в SASH.</p>
+    </div>
+    <div class="card terr-card">
+      <h4>Истории о SASH</h4>
+      <ul>
+        <li>от конкретных людей из команды</li>
+        <li>от основателей</li>
+        <li>посты о команде от основателей</li>
+        <li>посты о клиентах от основателей и команды</li>
+      </ul>
+      <p class="body-sm" style="margin-top:.7rem;">Про создание, сложности, тонкости, жизнь внутри кофейни и смешные случаи.</p>
+    </div>
+  </div>
+
+  <div class="note-block">
+    <p><strong>При этом в закреплённых оставляем важное:</strong></p>
+    <ul>
+      <li>сезонное меню</li>
+      <li>уникальные фишки и информацию о кофейнях</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 03 ============================================================ -->
+<section class="section" id="s3">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <span class="section-title">Визуальная коммуникация</span>
+  </div>
+
+  <div class="quote-block qh">
+    <p class="big">Уходим от типичного представления кофейни</p>
+    <p style="margin-top:.5rem; opacity:.88;">и работаем с визуалом так, будто это <span class="flow">аккаунт блогера</span>, рассказывающего о любви к кофе, еде и окружающему миру.</p>
+    <div class="hearts" aria-hidden="true">
+      <svg class="h1" fill="var(--sash-peach)"><use href="#heart"/></svg>
+      <svg class="h2" fill="var(--sash-blue)"><use href="#heart"/></svg>
+      <svg class="h3" fill="var(--sash-red)"><use href="#heart"/></svg>
+    </div>
+  </div>
+
+  <div class="label-sm">референсы визуала</div>
+  <div class="vis-grid">
+    <img loading="lazy" decoding="async" src="assets/img/vis-01.webp" alt="Парень с подстаканниками матчи">
+    <img loading="lazy" decoding="async" src="assets/img/vis-02.webp" alt="Стаканы с рисунками маркером">
+    <img loading="lazy" decoding="async" src="assets/img/vis-03.webp" alt="Отражение в кофемашине">
+    <img loading="lazy" decoding="async" src="assets/img/vis-04.webp" alt="Холдер со смайликом и надписью work">
+    <img loading="lazy" decoding="async" src="assets/img/vis-05.webp" alt="Гости у входа в кофейню">
+    <img loading="lazy" decoding="async" src="assets/img/vis-06.webp" alt="Чашки кофе на столе сверху">
+    <img loading="lazy" decoding="async" src="assets/img/team-4.webp" alt="Бариста в коробке за стойкой">
+    <img loading="lazy" decoding="async" src="assets/img/coffee-sink.webp" alt="Чашки из-под кофе в раковине">
+    <img loading="lazy" decoding="async" src="assets/img/vis-07.webp" alt="Мальчик в шлеме и очках">
+    <img loading="lazy" decoding="async" src="assets/img/vis-08.webp" alt="Завтраки на тарелках">
+    <img loading="lazy" decoding="async" src="assets/img/vis-09.webp" alt="Хлеб и цветы">
+    <img loading="lazy" decoding="async" src="assets/img/vis-10.webp" alt="Гости и повар за столом">
+    <img loading="lazy" decoding="async" src="assets/img/vis-11.webp" alt="Лисички на сковороде">
+    <img loading="lazy" decoding="async" src="assets/img/vis-12.webp" alt="Омлет с анонсом поп-ап завтрака">
+    <img loading="lazy" decoding="async" src="assets/img/vis-13.webp" alt="Приготовление эблескивер">
+    <img loading="lazy" decoding="async" src="assets/img/vis-14.webp" alt="Хурма в коробке">
+    <img loading="lazy" decoding="async" src="assets/img/vis-15.webp" alt="Ягоды в кастрюле">
+  </div>
+
+  <div class="card collab-card" style="margin-top:1.2rem;">
+    <img loading="lazy" decoding="async" src="assets/img/eggsellent.webp" alt="Лента EGGSELLENT">
+    <div>
+      <div class="label-sm">Пример близкого бренда по коммуникации</div>
+      <h4>EGGSELLENT</h4>
+      <p class="body-sm">Аккаунт заведения, который ощущается как блог, а не как витрина с меню.</p>
+      <div class="label-sm" style="margin-top:1.1rem;">Что берём в коммуникацию SASH</div>
+      <ul>
+        <li>живые, «неидеальные» кадры вместо постановочных</li>
+        <li>юмор и самоирония команды</li>
+        <li>истории о блюдах и напитках: как они появляются в меню</li>
+        <li>люди в кадре — команда и гости</li>
+        <li>узнаваемый визуальный код, который считывается без логотипа</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04 ============================================================ -->
+<section class="section" id="s4">
+  <div class="section-head">
+    <span class="section-num">04</span>
+    <span class="section-title">Коллаборации и партнёрства</span>
+  </div>
+
+  <div class="card collab-card">
+    <div class="collab-tile t-blue">
+      <span class="tag">арт</span>
+      <svg fill="var(--sash-peach)"><use href="#heart"/></svg>
+      <span class="n">01</span>
+    </div>
+    <div>
+      <h4>Коллаборация с художником / студией в Тбилиси</h4>
+      <ul>
+        <li>Разрисовать ограниченное количество стаканчиков на вынос.</li>
+        <li>Разместить на стенах кофейни картины художников.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card collab-card">
+    <div class="collab-tile t-orange">
+      <span class="tag">партнёрство</span>
+      <svg fill="var(--sash-red)"><use href="#heart"/></svg>
+      <span class="n">02</span>
+    </div>
+    <div>
+      <h4>Партнёрство с груминг-сервисом</h4>
+      <p class="body-sm"><strong>BarberPet</strong>, Zakaria Paliashvili Street 32</p>
+      <p class="body-sm">Сервис находится в 1 минуте от SASH: мамы и папы питомцев могут ожидать завершения процедур в SASH. Можно внедрить специальное предложение и привлекать новых клиентов.</p>
+    </div>
+  </div>
+
+  <div class="card collab-card">
+    <div class="collab-tile t-peach">
+      <span class="tag">забота</span>
+      <svg fill="var(--sash-blue)"><use href="#heart"/></svg>
+      <span class="n">03</span>
+    </div>
+    <div>
+      <h4>Коллаборация с центром помощи людям в Тбилиси</h4>
+      <p class="body-sm">В городе есть организации и люди, которые помогают нуждающимся одеждой, едой и другими вещами.</p>
+      <p class="body-sm"><span class="hl">SASH — про людей, про любовь, заботу и поддержку: от команды до города.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 ============================================================ -->
+<section class="section" id="s5">
+  <div class="section-head">
+    <span class="section-num">05</span>
+    <span class="section-title">UGC</span>
+  </div>
+
+  <div class="card">
+    <p class="body-sm">В качестве UGC выбираем креаторов и блогеров, которые <strong>не специализируются на создании контента только для кафе и ресторанов</strong>, но подходят под портрет клиента.</p>
+    <p class="body-sm"><mark class="hl">Нам неважно количество подписчиков — нам важны смыслы и видение.</mark></p>
+  </div>
+
+  <div class="note-block">
+    <p><strong>Отдельное внимание</strong> стоит уделить продвижению SASH через UGC и блогеров в <strong>Threads</strong>.</p>
+  </div>
+
+  <div class="label-sm" style="margin-top:2rem;">Примеры портретов</div>
+  <div class="creator-grid">
+    <div class="creator-card">
+      <div class="shot"><img loading="lazy" decoding="async" src="assets/img/ugc-karyutina.webp" alt="Профиль karyutina"></div>
+      <div class="cc-name">Анна Карютина</div>
+      <div class="cc-handle">@karyutina</div>
+      <p class="cc-desc">Кулинарный художник, сет-дизайн столов, гастро-фея в Грузии</p>
+      <div class="cc-actions"><a class="cc-btn" href="https://www.instagram.com/karyutina/" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+    <div class="creator-card">
+      <div class="shot"><img loading="lazy" decoding="async" src="assets/img/ugc-dashikame.webp" alt="Профиль dashikame"></div>
+      <div class="cc-name">Даша Кыркунова</div>
+      <div class="cc-handle">@dashikame</div>
+      <p class="cc-desc">Журналинг, креатив, блошиные рынки, эмиграция, фото на плёнку</p>
+      <div class="cc-actions"><a class="cc-btn" href="https://www.instagram.com/dashikame/" target="_blank" rel="noopener">Instagram</a><a class="cc-btn secondary" href="https://www.threads.com/@dashikame" target="_blank" rel="noopener">Threads</a><a class="cc-btn secondary" href="https://t.me/dashikame" target="_blank" rel="noopener">Telegram</a></div>
+    </div>
+    <div class="creator-card">
+      <div class="shot"><img loading="lazy" decoding="async" src="assets/img/ugc-blondafromsiberia.webp" alt="Профиль blondafromsiberia"></div>
+      <div class="cc-name">Лиза</div>
+      <div class="cc-handle">@blondafromsiberia</div>
+      <p class="cc-desc">Лайфстайл-блог: Tbilisi based, always somewhere</p>
+      <div class="cc-actions"><a class="cc-btn" href="https://www.instagram.com/blondafromsiberia/" target="_blank" rel="noopener">Instagram</a><a class="cc-btn secondary" href="https://www.threads.com/@blondafromsiberia" target="_blank" rel="noopener">Threads</a></div>
+    </div>
+    <div class="creator-card">
+      <div class="shot"><img loading="lazy" decoding="async" src="assets/img/ugc-elianna.webp" alt="Профиль elianna.tsereteli"></div>
+      <div class="cc-name">Элианна</div>
+      <div class="cc-handle">@elianna.tsereteli</div>
+      <p class="cc-desc">Снимает будни и места для семейного отдыха в Тбилиси</p>
+      <div class="cc-actions"><a class="cc-btn" href="https://www.instagram.com/elianna.tsereteli/" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+    <div class="creator-card">
+      <div class="shot"><img loading="lazy" decoding="async" src="assets/img/ugc-kulkova.webp" alt="Профиль kulkova_anastasia"></div>
+      <div class="cc-name">Анастасия Кулькова</div>
+      <div class="cc-handle">@kulkova_anastasia</div>
+      <p class="cc-desc">Личный блог, встречи и нетворкинг в Тбилиси</p>
+      <div class="cc-actions"><a class="cc-btn" href="https://www.instagram.com/kulkova_anastasia/" target="_blank" rel="noopener">Instagram</a><a class="cc-btn secondary" href="https://www.threads.com/@kulkova_anastasia" target="_blank" rel="noopener">Threads</a></div>
+    </div>
+    <div class="creator-card">
+      <div class="shot"><img loading="lazy" decoding="async" src="assets/img/ugc-ekivoki.webp" alt="Профиль ekivoki"></div>
+      <div class="cc-name">ekivoki</div>
+      <div class="cc-handle">@ekivoki</div>
+      <p class="cc-desc">Видеомейкер и флорист, Тбилиси</p>
+      <div class="cc-actions"><a class="cc-btn" href="https://www.instagram.com/ekivoki/" target="_blank" rel="noopener">Instagram</a><a class="cc-btn secondary" href="https://www.threads.com/@ekivoki" target="_blank" rel="noopener">Threads</a></div>
+    </div>
+    <div class="creator-card">
+      <div class="shot"><img loading="lazy" decoding="async" src="assets/img/ugc-zubrilina.webp" alt="Профиль psy_zubrilina"></div>
+      <div class="cc-name">Катя Зубрилина</div>
+      <div class="cc-handle">@psy_zubrilina</div>
+      <p class="cc-desc">Клиническая психологиня, Тбилиси и онлайн</p>
+      <div class="cc-actions"><a class="cc-btn" href="https://www.instagram.com/psy_zubrilina/" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 ============================================================ -->
+<section class="section" id="s6">
+  <div class="section-head">
+    <span class="section-num">06</span>
+    <span class="section-title">Этапы работы</span>
+  </div>
+
+  <div class="goal-mini">
+    <div class="goal-mini-item"><span class="goal-mini-num">01</span><div class="goal-mini-body"><b>Разработка SMM-стратегии</b><span>14 рабочих дней первого месяца работы</span></div></div>
+    <div class="goal-mini-item"><span class="goal-mini-num">02</span><div class="goal-mini-body"><b>Внедрение обновлений и тестирование гипотез</b></div></div>
+    <div class="goal-mini-item"><span class="goal-mini-num">03</span><div class="goal-mini-body"><b>Подбор партнёров для коллабораций и программ</b></div></div>
+    <div class="goal-mini-item"><span class="goal-mini-num">04</span><div class="goal-mini-body"><b>Ежемесячное сопровождение SASH</b><span>в рамках выбранных пакетов</span></div></div>
+    <div class="goal-mini-item"><span class="goal-mini-num">05</span><div class="goal-mini-body"><b>Расширение и решение точечных задач</b><span>в области маркетинга</span></div></div>
+  </div>
+
+  <div class="quote-block qh" style="margin-top:1.8rem;">
+    <p class="big">Limerence Digital — как инхаус-команда маркетинга SASH</p>
+    <div class="hearts" aria-hidden="true">
+      <svg class="h1" fill="var(--sash-orange)"><use href="#heart"/></svg>
+      <svg class="h2" fill="var(--sash-peach)"><use href="#heart"/></svg>
+      <svg class="h3" fill="var(--sash-blue)"><use href="#heart"/></svg>
+    </div>
+  </div>
+
+  <div class="label-sm">О команде агентства</div>
+  <div class="grid-3">
+    <div class="card mat-card">
+      <div class="label-sm">Презентация о команде</div>
+      <p class="body-sm">Документ для знакомства с нашей командой и примерами работ.</p>
+      <div class="cc-actions"><a class="cc-btn" href="https://drive.google.com/file/d/16pzTduonRem4825z-yoWKhv3zVfjQZI4/view" target="_blank" rel="noopener">Открыть</a></div>
+    </div>
+    <div class="card mat-card">
+      <div class="label-sm">Телеграм-канал</div>
+      <p class="body-sm">Канал, в котором размещены кейсы, материалы и немного нашей жизни.</p>
+      <div class="cc-actions"><a class="cc-btn" href="https://t.me/limerencedigital" target="_blank" rel="noopener">t.me/limerencedigital</a></div>
+    </div>
+    <div class="card mat-card">
+      <div class="label-sm">Инстаграм Марии Совы, основательницы агентства Limerence Digital</div>
+      <p class="body-sm">В этом блоге вы найдёте закулисье нашей команды, а также процесс работы с клиентами агентства и полезные материалы для предпринимателей и по развитию личного бренда.</p>
+      <div class="cc-actions"><a class="cc-btn" href="https://www.instagram.com/masha.sovaa" target="_blank" rel="noopener">@masha.sovaa</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 ============================================================ -->
+<section class="section" id="s7">
+  <div class="section-head">
+    <span class="section-num">07</span>
+    <span class="section-title">Стоимость услуг</span>
+  </div>
+  <p class="section-sub">Услуга: <strong style="color:var(--accent-dark)">SMM + реклама</strong>. Данное КП включает в себя стандартный набор услуг агентства и их стоимость. Для каждого клиента мы подбираем индивидуальный пакет услуг и специальные предложения. <strong style="color:var(--accent-dark)">Персональный менеджер включён в стоимость услуг.</strong></p>
+
+  <!-- pack 1 -->
+  <div class="card pack">
+    <div class="pack-head">
+      <div>
+        <div class="label-sm">Услуга · SMM</div>
+        <div class="pack-name">Комплекс: Инстаграм + Threads + кросс-постинг в Facebook + работа с UGC</div>
+      </div>
+      <div class="pack-price"><b>3 500 лари</b><span>ежемесячно</span></div>
+    </div>
+    <div class="pack-body">
+      <div>
+        <div class="label-sm">Детализация</div>
+        <ul>
+          <li>Создание контент-плана под 25 публикаций</li>
+          <li>Создание 60 публикаций в Threads</li>
+          <li>Создание 10 постов и 15 видео, включая монтаж, копирайтинг и дизайн (контент создаётся из материалов Заказчика)</li>
+          <li>Создание до 60 сторис</li>
+          <li>Работа с UGC-креаторами: до 10 UGC в месяц — отбор, коммуникация, постановка ТЗ, кураторство, в том числе подбор и работа с постоянными креаторами для создания контента бренда</li>
+          <li>Проведение активаций и 1–2 коллабораций</li>
+          <li>Настройка аналитики (UTM-метки и подключение необходимых сервисов)</li>
+          <li>Выкладка, упаковка аккаунтов и поддержка актуальности</li>
+          <li>Модерация комментариев</li>
+          <li>Кросс-постинг контента с адаптацией под Facebook</li>
+          <li>Помощь и участие в разработке спецпредложений, программ лояльности и других маркетинговых и PR-активаций</li>
+          <li>Анализ</li>
+          <li>Отчётность</li>
+        </ul>
+      </div>
+      <div class="pack-side">
+        <div class="cluster-card">
+          <b>Результат</b>
+          <p>Смысловая и контентная поддержка 3-х площадок, аудит, с целью подбора, выявления и корректировок стратегии. Улучшение показателей, рост охватов и количества подписчиков.</p>
+        </div>
+        <div class="cluster-card">
+          <b>Комментарии</b>
+          <p>К пункту «Помощь и участие в разработке спецпредложений…»: предлагаем впоследствии при необходимости расширить пакет на маркетинговые услуги или оценивать индивидуально задачи.</p>
+          <p style="margin-top:.4rem;">Отчётность предоставляется в формате презентации.</p>
+        </div>
+      </div>
+    </div>
+    <p class="pack-note"><b>3 500 лари / ежемесячно</b>, без учёта затрат на съёмки и расходов на коллаборации</p>
+  </div>
+
+  <!-- pack 2 -->
+  <div class="card pack">
+    <div class="pack-head">
+      <div>
+        <div class="label-sm">Услуга · SMM</div>
+        <div class="pack-name">Комплекс: Инстаграм + Threads</div>
+      </div>
+      <div class="pack-price"><b>2 500 лари</b><span>ежемесячно</span></div>
+    </div>
+    <div class="pack-body">
+      <div>
+        <div class="label-sm">Детализация</div>
+        <ul>
+          <li>Создание контент-плана под 20 публикаций</li>
+          <li>Создание 60 публикаций в Threads</li>
+          <li>Создание 10 постов и 10 видео, включая монтаж, копирайтинг и дизайн (контент создаётся из материалов Заказчика)</li>
+          <li>Создание до 60 сторис</li>
+          <li>Подбор и работа с постоянными креаторами для создания контента бренда</li>
+          <li>Проведение активаций и 1–2 коллабораций</li>
+          <li>Настройка аналитики (UTM-метки и подключение необходимых сервисов)</li>
+          <li>Выкладка, упаковка аккаунтов и поддержка актуальности</li>
+          <li>Анализ</li>
+          <li>Отчётность</li>
+        </ul>
+      </div>
+      <div class="pack-side">
+        <div class="cluster-card">
+          <b>Результат</b>
+          <p>Смысловая и контентная поддержка 2-х площадок, аудит, с целью подбора, выявления и корректировок стратегии. Улучшение показателей, рост охватов и количества подписчиков.</p>
+        </div>
+        <div class="cluster-card">
+          <b>Комментарии</b>
+          <p>Отчётность предоставляется в формате презентации.</p>
+        </div>
+      </div>
+    </div>
+    <p class="pack-note"><b>2 500 лари / ежемесячно</b>, без учёта затрат на съёмки и расходов на коллаборации</p>
+  </div>
+
+  <!-- pack 3 -->
+  <div class="card pack">
+    <div class="pack-head">
+      <div>
+        <div class="label-sm">Услуга · реклама</div>
+        <div class="pack-name">Таргетированная реклама Facebook</div>
+      </div>
+      <div class="pack-price"><b>2 000 лари</b><span>ежемесячно</span></div>
+    </div>
+    <div class="pack-body">
+      <div>
+        <div class="label-sm">Детализация</div>
+        <ul>
+          <li>Сегментирование ЦА, выделение болей потенциальных клиентов</li>
+          <li>Аудит проекта и обозначение особенностей</li>
+          <li>Выделение аудиторий для теста</li>
+          <li>Создание креативов для рекламы, написание объявлений</li>
+          <li>Настройка рекламных кампаний</li>
+          <li>Оптимизация и масштабирование рекламных кампаний</li>
+          <li>Аналитика, отчётность</li>
+        </ul>
+      </div>
+      <div class="pack-side">
+        <div class="cluster-card">
+          <b>Результат</b>
+          <p>Увеличение количества подписчиков в Instagram или заявок.</p>
+        </div>
+      </div>
+    </div>
+    <p class="pack-note"><b>2 000 лари / ежемесячно</b>, без учёта рекламного бюджета</p>
+  </div>
+
+  <div class="quote-block" style="margin-top:1.5rem;">
+    <div class="label-sm" style="color:rgba(239,235,249,.7); position:relative; z-index:2;">Ключевые стоимости</div>
+    <div class="price-sum">
+      <div><b>3 500 лари</b><span>Комплекс: Инстаграм + Threads + кросс-постинг в Facebook + работа с UGC · ежемесячно, без учёта затрат на съёмки и расходов на коллаборации</span></div>
+      <div><b>2 500 лари</b><span>Комплекс: Инстаграм + Threads · ежемесячно, без учёта затрат на съёмки и расходов на коллаборации</span></div>
+      <div><b>2 000 лари</b><span>Таргетированная реклама Facebook · ежемесячно, без учёта рекламного бюджета</span></div>
+    </div>
+    <a class="cta" href="https://docs.google.com/spreadsheets/d/1hcf1su042-claQw4kEeC3gFsuYC62I6mPM1HRypF7T8/edit?gid=1838692224#gid=1838692224" target="_blank" rel="noopener">Открыть полную смету →</a>
+  </div>
+
+  <div class="card">
+    <div class="label-sm">Условия сотрудничества и оплаты</div>
+    <ul>
+      <li>Оплата происходит на ИП</li>
+      <li>Оплата происходит по предоплате 100% в начале каждого рабочего месяца</li>
+      <li>Перед стартом работы заключается договор и приложения к нему</li>
+      <li>Оригиналы документов передаём лично / курьером</li>
+      <li>Сотрудничество заключается минимально на 3 месяца, так как именно в конце 3 месяца можно увидеть полноценные результаты и сделать выводы по стратегии</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer">
+  <img src="assets/img/logo.webp" alt="SASH. coffee &amp; more">
+  <p>SMM-стратегия и коммерческое предложение для SASH. coffee&amp;more · декабрь 2026 · подготовлено Limerence Digital</p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Просмотр изображения"><img alt=""></div>
+
+<script>
+(function () {
+  // lightbox
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.tagName === 'IMG' && t.closest('.img-row, .vis-grid, .shot, .collab-card')) {
+      lbImg.src = t.currentSrc || t.src; lbImg.alt = t.alt; lb.classList.add('open');
+    } else if (t.closest('#lb')) { lb.classList.remove('open'); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  // active nav dot
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.nav-dot'));
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      dots.forEach(function (d) { d.classList.toggle('active', d.getAttribute('href') === '#' + en.target.id); });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section.section').forEach(function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>
